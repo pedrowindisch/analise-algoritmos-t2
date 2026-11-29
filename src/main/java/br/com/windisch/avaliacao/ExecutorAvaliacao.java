@@ -14,6 +14,10 @@ public final class ExecutorAvaliacao {
     private final int execucoesAquecimento;
     private final int execucoesMedidas;
     private boolean verificarResultados = true;
+    private long tempoMinimoLoteNanos = 0;
+
+    /** Limite de repetições por lote, para não alocar memória demais. */
+    static final int MAX_REPETICOES_LOTE = 1 << 20;
 
     public ExecutorAvaliacao(int execucoesAquecimento, int execucoesMedidas) {
         if (execucoesAquecimento < 0) {
@@ -35,6 +39,49 @@ public final class ExecutorAvaliacao {
         return this;
     }
 
+    /**
+     * Faz cada execução medida cronometrar um lote de ordenações com duração total de pelo
+     * menos {@code tempoMinimoLoteNanos}. Necessário quando uma ordenação é mais rápida que a
+     * resolução do relógio (no Windows, System.nanoTime() avança de 100 em 100 ns).
+     * Com 0 (padrão), cada execução cronometra uma única ordenação.
+     */
+    public ExecutorAvaliacao tempoMinimoLote(long tempoMinimoLoteNanos) {
+        if (tempoMinimoLoteNanos < 0) {
+            throw new IllegalArgumentException("tempoMinimoLoteNanos deve ser >= 0");
+        }
+        this.tempoMinimoLoteNanos = tempoMinimoLoteNanos;
+        return this;
+    }
+
+    /** Dobra o tamanho do lote até que ele leve pelo menos tempoMinimoLoteNanos. */
+    int calibrarRepeticoes(AlgoritmoOrdenacao algoritmo, ConjuntoDados conjunto) {
+        if (tempoMinimoLoteNanos <= 0) {
+            return 1;
+        }
+        int repeticoes = 1;
+        while (repeticoes < MAX_REPETICOES_LOTE) {
+            int[][] lote = copias(conjunto, repeticoes);
+            long inicio = System.nanoTime();
+            for (int[] vetor : lote) {
+                algoritmo.ordenar(vetor);
+            }
+            long duracao = System.nanoTime() - inicio;
+            if (duracao >= tempoMinimoLoteNanos) {
+                break;
+            }
+            repeticoes *= 2;
+        }
+        return repeticoes;
+    }
+
+    private static int[][] copias(ConjuntoDados conjunto, int quantidade) {
+        int[][] lote = new int[quantidade][];
+        for (int i = 0; i < quantidade; i++) {
+            lote[i] = conjunto.copiarValores();
+        }
+        return lote;
+    }
+
     public ResultadoAvaliacao executar(AlgoritmoOrdenacao algoritmo, ConjuntoDados conjunto) {
         Objects.requireNonNull(algoritmo, "algoritmo");
         Objects.requireNonNull(conjunto, "conjunto");
@@ -45,15 +92,20 @@ public final class ExecutorAvaliacao {
             algoritmo.ordenar(conjunto.copiarValores());
         }
 
+        int repeticoes = calibrarRepeticoes(algoritmo, conjunto);
+
         List<MetricasExecucao> execucoes = new ArrayList<>(execucoesMedidas);
         for (int i = 0; i < execucoesMedidas; i++) {
-            int[] trabalho = conjunto.copiarValores();
+            // As cópias são feitas antes de cronometrar, para não medir o custo da cópia.
+            int[][] lote = copias(conjunto, repeticoes);
             if (algoritmo instanceof AlgoritmoOrdenacaoInstrumentado instrumentado) {
                 instrumentado.reiniciarContadores();
             }
 
             long inicio = System.nanoTime();
-            algoritmo.ordenar(trabalho);
+            for (int[] vetor : lote) {
+                algoritmo.ordenar(vetor);
+            }
             long fim = System.nanoTime();
 
             long comparacoes = -1;
@@ -63,10 +115,14 @@ public final class ExecutorAvaliacao {
                 trocas = instrumentado.trocas();
             }
 
-            boolean correto = !verificarResultados
-                    || (estaOrdenado(trabalho) && temMesmosElementos(trabalho, referencia));
+            boolean correto = true;
+            if (verificarResultados) {
+                for (int[] vetor : lote) {
+                    correto &= estaOrdenado(vetor) && temMesmosElementos(vetor, referencia);
+                }
+            }
 
-            execucoes.add(new MetricasExecucao(inicio, fim, correto, comparacoes, trocas));
+            execucoes.add(new MetricasExecucao(inicio, fim, repeticoes, correto, comparacoes, trocas));
         }
 
         return new ResultadoAvaliacao(algoritmo.nome(), conjunto.nome(), conjunto.tamanho(), execucoes);
