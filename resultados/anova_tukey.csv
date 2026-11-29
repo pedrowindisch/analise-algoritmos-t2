@@ -1,0 +1,61 @@
+cenario,tamanho,anova_F,anova_p,algoritmo_a,algoritmo_b,diferenca_media_ms,tukey_p,conclusao
+aleatorio,10,80.56761731110082,3.563996320647942e-35,Quick sort recursivo,Quick sort iterativo,-7.776173856209152e-05,0.0,Quick sort recursivo mais rapido
+aleatorio,10,80.56761731110082,3.563996320647942e-35,Quick sort recursivo,Merge sort,-7.425766984444447e-05,0.0,Quick sort recursivo mais rapido
+aleatorio,10,80.56761731110082,3.563996320647942e-35,Quick sort iterativo,Merge sort,3.50406871764705e-06,0.8984174827660686,sem diferenca significativa
+ordenado,10,4541.707445834488,8.986984522533188e-167,Quick sort recursivo,Quick sort iterativo,-1.8008474576271138e-06,0.0014952079352812397,Quick sort recursivo mais rapido
+ordenado,10,4541.707445834488,8.986984522533188e-167,Quick sort recursivo,Merge sort,-6.571821627118644e-05,0.0,Quick sort recursivo mais rapido
+ordenado,10,4541.707445834488,8.986984522533188e-167,Quick sort iterativo,Merge sort,-6.391736881355933e-05,0.0,Quick sort iterativo mais rapido
+invertido,10,5438.675917627501,7.255032202466386e-75,Quick sort recursivo,Quick sort iterativo,-3.7277000000000016e-06,0.006955280925024732,Quick sort recursivo mais rapido
+invertido,10,5438.675917627501,7.255032202466386e-75,Quick sort recursivo,Merge sort,-7.502042e-05,9.43689570931383e-15,Quick sort recursivo mais rapido
+invertido,10,5438.675917627501,7.255032202466386e-75,Quick sort iterativo,Merge sort,-7.129272e-05,9.43689570931383e-15,Quick sort iterativo mais rapido
+quaseOrdenado,10,2565.054125239116,4.7551687355856344e-36,Quick sort recursivo,Quick sort iterativo,-1.775533333333337e-06,0.20853869561992622,sem diferenca significativa
+quaseOrdenado,10,2565.054125239116,4.7551687355856344e-36,Quick sort recursivo,Merge sort,-6.792773333333334e-05,7.327471962526033e-15,Quick sort recursivo mais rapido
+quaseOrdenado,10,2565.054125239116,4.7551687355856344e-36,Quick sort iterativo,Merge sort,-6.61522e-05,7.327471962526033e-15,Quick sort iterativo mais rapido
+aleatorio,100,4681.318020743984,3.768836632082261e-48,Quick sort recursivo,Quick sort iterativo,-7.388423913043472e-05,6.161757526434997e-08,Quick sort recursivo mais rapido
+aleatorio,100,4681.318020743984,3.768836632082261e-48,Quick sort recursivo,Merge sort,-0.0009974388391304346,5.551115123125783e-15,Quick sort recursivo mais rapido
+aleatorio,100,4681.318020743984,3.768836632082261e-48,Quick sort iterativo,Merge sort,-0.0009235546,5.551115123125783e-15,Quick sort iterativo mais rapido
+ordenado,100,5974.661800007096,1.845199241905063e-36,Quick sort recursivo,Quick sort iterativo,-4.535170000000003e-05,9.478338975243972e-05,Quick sort recursivo mais rapido
+ordenado,100,5974.661800007096,1.845199241905063e-36,Quick sort recursivo,Merge sort,-0.0008852735000000001,0.0,Quick sort recursivo mais rapido
+ordenado,100,5974.661800007096,1.845199241905063e-36,Quick sort iterativo,Merge sort,-0.0008399218,0.0,Quick sort iterativo mais rapido
+invertido,100,10690.011697384021,7.2594043343109934e-40,Quick sort recursivo,Quick sort iterativo,-5.335969999999997e-05,2.7146731462757145e-07,Quick sort recursivo mais rapido
+invertido,100,10690.011697384021,7.2594043343109934e-40,Quick sort recursivo,Merge sort,-0.0009617579999999998,0.0,Quick sort recursivo mais rapido
+invertido,100,10690.011697384021,7.2594043343109934e-40,Quick sort iterativo,Merge sort,-0.0009083982999999999,0.0,Quick sort iterativo mais rapido
+quaseOrdenado,100,1112.5272666027383,3.717412561950693e-152,Quick sort recursivo,Quick sort iterativo,-2.3634628083491383e-05,0.019751176109793045,Quick sort recursivo mais rapido
+quaseOrdenado,100,1112.5272666027383,3.717412561950693e-152,Quick sort recursivo,Merge sort,-0.0009394013996848739,0.0,Quick sort recursivo mais rapido
+quaseOrdenado,100,1112.5272666027383,3.717412561950693e-152,Quick sort iterativo,Merge sort,-0.0009157667716013825,0.0,Quick sort iterativo mais rapido
+aleatorio,1000,747.871507853634,9.208998696621535e-147,Quick sort recursivo,Quick sort iterativo,0.002128415120629102,0.0,Quick sort iterativo mais rapido
+aleatorio,1000,747.871507853634,9.208998696621535e-147,Quick sort recursivo,Merge sort,-0.008777391141141145,0.0,Quick sort recursivo mais rapido
+aleatorio,1000,747.871507853634,9.208998696621535e-147,Quick sort iterativo,Merge sort,-0.010905806261770247,0.0,Quick sort iterativo mais rapido
+ordenado,1000,2172.205326163115,2.9377582606654474e-76,Quick sort recursivo,Quick sort iterativo,-0.0005350000000000008,0.11714395350674145,sem diferenca significativa
+ordenado,1000,2172.205326163115,2.9377582606654474e-76,Quick sort recursivo,Merge sort,-0.010208020833333336,1.1879386363489175e-14,Quick sort recursivo mais rapido
+ordenado,1000,2172.205326163115,2.9377582606654474e-76,Quick sort iterativo,Merge sort,-0.009673020833333336,1.1879386363489175e-14,Quick sort iterativo mais rapido
+invertido,1000,2963.8231153484985,6.720106470061729e-164,Quick sort recursivo,Quick sort iterativo,-0.0002470833333333318,0.6999495900107202,sem diferenca significativa
+invertido,1000,2963.8231153484985,6.720106470061729e-164,Quick sort recursivo,Merge sort,-0.009598590182648402,0.0,Quick sort recursivo mais rapido
+invertido,1000,2963.8231153484985,6.720106470061729e-164,Quick sort iterativo,Merge sort,-0.00935150684931507,0.0,Quick sort iterativo mais rapido
+quaseOrdenado,1000,245.58644951802347,7.557625292777427e-66,Quick sort recursivo,Quick sort iterativo,-0.00042233552631579154,0.9462327576713789,sem diferenca significativa
+quaseOrdenado,1000,245.58644951802347,7.557625292777427e-66,Quick sort recursivo,Merge sort,-0.011390942622950822,0.0,Quick sort recursivo mais rapido
+quaseOrdenado,1000,245.58644951802347,7.557625292777427e-66,Quick sort iterativo,Merge sort,-0.010968607096635032,0.0,Quick sort iterativo mais rapido
+aleatorio,10000,57.9101942848806,1.5013814183642292e-14,Quick sort recursivo,Quick sort iterativo,-0.008084193548387242,0.8122835567697041,sem diferenca significativa
+aleatorio,10000,57.9101942848806,1.5013814183642292e-14,Quick sort recursivo,Merge sort,-0.1078191935483871,2.3869795029440866e-14,Quick sort recursivo mais rapido
+aleatorio,10000,57.9101942848806,1.5013814183642292e-14,Quick sort iterativo,Merge sort,-0.09973499999999985,5.311344808411889e-09,Quick sort iterativo mais rapido
+ordenado,10000,248.5030262687386,3.590264963388717e-89,Quick sort recursivo,Quick sort iterativo,-0.0053249999999999825,0.8568544073166942,sem diferenca significativa
+ordenado,10000,248.5030262687386,3.590264963388717e-89,Quick sort recursivo,Merge sort,-0.11579487487969199,2.6556534749033744e-13,Quick sort recursivo mais rapido
+ordenado,10000,248.5030262687386,3.590264963388717e-89,Quick sort iterativo,Merge sort,-0.11046987487969201,2.6556534749033744e-13,Quick sort iterativo mais rapido
+invertido,10000,552.9681366576389,8.548398633820698e-47,Quick sort recursivo,Quick sort iterativo,-0.003685163934426222,0.43695166891762094,sem diferenca significativa
+invertido,10000,552.9681366576389,8.548398633820698e-47,Quick sort recursivo,Merge sort,-0.0987801639344262,0.0,Quick sort recursivo mais rapido
+invertido,10000,552.9681366576389,8.548398633820698e-47,Quick sort iterativo,Merge sort,-0.09509499999999997,0.0,Quick sort iterativo mais rapido
+quaseOrdenado,10000,390.9808011516684,1.5887863358702674e-71,Quick sort recursivo,Quick sort iterativo,-0.007315865384615358,0.7490674173250924,sem diferenca significativa
+quaseOrdenado,10000,390.9808011516684,1.5887863358702674e-71,Quick sort recursivo,Merge sort,-0.1507517045454545,0.0,Quick sort recursivo mais rapido
+quaseOrdenado,10000,390.9808011516684,1.5887863358702674e-71,Quick sort iterativo,Merge sort,-0.14343583916083916,0.0,Quick sort iterativo mais rapido
+aleatorio,100000,113.3325612960956,7.34328825830845e-14,Quick sort recursivo,Quick sort iterativo,-0.6743799999999993,4.876687928478951e-06,Quick sort recursivo mais rapido
+aleatorio,100000,113.3325612960956,7.34328825830845e-14,Quick sort recursivo,Merge sort,-1.6574199999999983,3.985700658404312e-14,Quick sort recursivo mais rapido
+aleatorio,100000,113.3325612960956,7.34328825830845e-14,Quick sort iterativo,Merge sort,-0.983039999999999,5.060899699316224e-09,Quick sort iterativo mais rapido
+ordenado,100000,788.3171769900611,1.3095036857592935e-34,Quick sort recursivo,Quick sort iterativo,-0.014360769230769677,0.8992544416175224,sem diferenca significativa
+ordenado,100000,788.3171769900611,1.3095036857592935e-34,Quick sort recursivo,Merge sort,-1.2502707692307695,1.0103029524088925e-14,Quick sort recursivo mais rapido
+ordenado,100000,788.3171769900611,1.3095036857592935e-34,Quick sort iterativo,Merge sort,-1.2359099999999998,1.0103029524088925e-14,Quick sort iterativo mais rapido
+invertido,100000,1032.3574514259208,6.047137848226555e-39,Quick sort recursivo,Quick sort iterativo,-0.044107222222222076,0.14933901855182374,sem diferenca significativa
+invertido,100000,1032.3574514259208,6.047137848226555e-39,Quick sort recursivo,Merge sort,-1.1298486363636364,0.0,Quick sort recursivo mais rapido
+invertido,100000,1032.3574514259208,6.047137848226555e-39,Quick sort iterativo,Merge sort,-1.0857414141414143,0.0,Quick sort iterativo mais rapido
+quaseOrdenado,100000,495.96978070321103,8.279621550987311e-25,Quick sort recursivo,Quick sort iterativo,-0.10717333333333334,0.08718150644963085,sem diferenca significativa
+quaseOrdenado,100000,495.96978070321103,8.279621550987311e-25,Quick sort recursivo,Merge sort,-1.4696000000000002,7.327471962526033e-15,Quick sort recursivo mais rapido
+quaseOrdenado,100000,495.96978070321103,8.279621550987311e-25,Quick sort iterativo,Merge sort,-1.362426666666667,7.327471962526033e-15,Quick sort iterativo mais rapido
